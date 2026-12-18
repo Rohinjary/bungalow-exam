@@ -30,6 +30,4 @@
 
 | Niveau | Étiquette Git | Hash |
 |---|---|---|
-| 1 | `niveau-1` | posée par Rohinjary |
-| 2 | `niveau-2` | |
-| 3 | `niveau-3` | posée par Rohinjary |
+| 2 | `niveau-2` | `f81bfd4` |
