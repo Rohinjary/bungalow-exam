@@ -8,8 +8,7 @@ use Bungalows\Dates;
 class DemandeModel
 {
     /** Renvoie la liste des refus, ou un tableau vide si la demande est valide. */
-    public static function valider(array $d, ?array $bungalow, string $jour): array
-    {
+    public static function valider(array $d, ?array $bungalow, string $jour): array{
         $arrivee = Dates::lire($d['arrivee']);
         $depart = Dates::lire($d['depart']);
 

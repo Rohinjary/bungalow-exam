@@ -46,21 +46,24 @@ class DevisController
         return ['erreurs' => [], 'devis' => $devis];
     }
 
-    public static function devis(): void
-    {
+    public static function devis(): void{
         $d = \demande();
-        $resultat = self::analyser($d, \jourDuFormulaire());
+        $jour = \jourDuFormulaire();
+        $analyse = self::analyser($d, $jour);
 
-        if ($resultat['erreurs'] !== []) {
-            \page(['saisie' => $d, 'resultat' => ['erreurs' => $resultat['erreurs']]]);
+        if ($analyse['erreurs'] !== []) {
+            \page([
+                'saisie' => $d,
+                'resultat' => ['erreurs' => $analyse['erreurs']],
+            ]);
             return;
         }
+
         \page([
             'saisie' => $d,
-            'resultat' => [
-                'lignes' => DevisModel::lignes($resultat['devis']),
-                'detail' => $resultat['devis']['detail'],
-                'reservable' => true,
+            'message' => [
+                'type' => 'ok',
+                'texte' => 'Demande acceptable',
             ],
         ]);
     }
