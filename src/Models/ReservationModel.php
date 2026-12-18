@@ -41,11 +41,16 @@ class ReservationModel
         return $this->compterConflits($idBungalow, $arrivee, $depart, $ignorer) === 0;
     }
 
-    // ---- B niveau 2 : fidélité (R9) ----
-
     public function sejoursTermines(string $email, string $jour): int
     {
-        return 0; // TODO B niveau 2
+        $stmt = $this->db->prepare(
+            "SELECT COUNT(*) FROM reservation
+                WHERE LOWER(TRIM(email)) = LOWER(TRIM(:email))
+                AND statut = 'CONFIRMEE'
+                AND depart <= :jour"
+        );
+        $stmt->execute(['email' => $email, 'jour' => $jour]);
+        return (int) $stmt->fetchColumn();
     }
 
     // ---- A niveau 3 : annulation ----
