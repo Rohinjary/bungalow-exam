@@ -37,9 +37,10 @@ class TarifModel
     }
 
     /** 120 pour les nuits du vendredi et du samedi, sinon 100. */
-    public static function coefficientWeekend(string $nuit): int
-    {
-        return 100; // TODO A niveau 2
+    public static function coefficientWeekend(string $nuit): int{
+        $jourSemaine = (int) Dates::lire($nuit)->format('N');
+
+        return ($jourSemaine === 5 || $jourSemaine === 6) ? 120 : 100;
     }
 
     public static function prixNuit(int $base, string $nuit): int
