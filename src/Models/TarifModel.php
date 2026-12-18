@@ -59,20 +59,21 @@ class TarifModel
     }
 
     /** 5, 3 ou 1 nuit(s) minimum. */
-    public static function nuitsMinimum(array $nuits): int
-    {
+    public static function nuitsMinimum(array $nuits): int{
         $minimum = 1;
 
-        foreach($nuits as $nuit){
+        foreach ($nuits as $nuit) {
             $moisJour = substr($nuit, 5);
-            if ($moisJour >= '07-15' && $moisJour <= '09-15') {
-                $minimum = 5;
-            } elseif ($moisJour >= '05-01' && $moisJour <= '07-14') {
+
+            if ($moisJour >= '12-24' || $moisJour <= '01-01') {
+                return 5;
+            }
+
+            if (self::estHauteSaison($nuit)) {
                 $minimum = 3;
-            } elseif ($moisJour >= '09-16' && $moisJour <= '11-30') {
-                $minimum = max($minimum, 3);
             }
         }
-        return $minimum; // TODO A niveau 2
+
+        return $minimum;
     }
 }
