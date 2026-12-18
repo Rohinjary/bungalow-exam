@@ -35,9 +35,18 @@
 
 ## Table de décision de l'annulation
 
-| Jours avant l'arrivée | Hors haute saison | Haute saison |
+| Saison de la nuit d’arrivée | Jours avant l’arrivée | Pénalité sur le net |
 |---|---|---|
-| | | |
+| Hors haute saison | 14 jours ou plus | 0 % |
+| Hors haute saison | 7 à 13 jours inclus | 30 % |
+| Hors haute saison | 2 à 6 jours inclus | 70 % |
+| Hors haute saison | 1 jour ou moins | 100 % |
+| Haute saison | 28 jours ou plus | 0 % |
+| Haute saison | 14 à 27 jours inclus | 30 % |
+| Haute saison | 4 à 13 jours inclus | 70 % |
+| Haute saison | 3 jours ou moins | 100 % |
+
+Un délai de 0 correspond au jour de l’arrivée. Un délai négatif correspond à une annulation après l’arrivée. Si la date d’annulation est égale ou postérieure à la date de départ, l’annulation est refusée avant le calcul.
 
 ## Réponses aux questions
 
@@ -48,6 +57,10 @@
 3. **Différence entre « non cumulable » et « non applicable ».** Dans l'exemple C, la fidélité (8 %) est applicable, mais elle n'est pas cumulable avec la longue durée (10 %) : on garde la plus forte, 10 % (R10). Dans l'exemple E, une nuit est en haute saison : la fidélité n'est pas applicable du tout, elle vaut 0 avant même la comparaison (R9).
 
 4. **Pourquoi 28 000 Ar de taxe pour 14 nuits ?** La taxe ne compte que les 7 premières nuits : 2 000 × 2 adultes × 7 = 28 000 Ar (R11). Elle n'est pas non plus réduite par la remise.
+
+5. Pour une arrivée le 14 juillet, on est encore en moyenne saison. À 13 jours de l’arrivée, la pénalité est de 30 %. Le 15 juillet marque le début de la haute saison. Les seuils sont doublés et 13 jours tombe dans le palier de 4 à 13 jours, donc la pénalité est de 70 %. On se base sur la nuit d’arrivée.
+
+6. Si on supprime la réservation, la gérante perd les dates du séjour et le montant que le client avait déjà versé. En gardant la ligne avec le statut `ANNULEE`, elle peut retrouver le dossier et vérifier le remboursement ou le reste dû. Le bungalow redevient disponible sur les dates libérées, si aucune autre réservation ou fermeture ne les bloque.
 
 ## Bogue le plus instructif
 

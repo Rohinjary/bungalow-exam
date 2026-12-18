@@ -14,14 +14,17 @@
 | 4 | | Codex (GPT-6) | Relire le squelette de tarification, proposer des exemples PHP pour R5 à R7 et des essais. | Gardée en partie. | J’ai travaillé sur le code des saisons et du week-end dans `TarifModel` en m’appuyant sur les propositions de Codex. J’ai gardé la méthode de détail du squelette. | Codex a rejoué les dates et comparé les sous-totaux aux exemples du TP. | `0432280`, `30de2d2`, `b08aacd` |
 | 5 | | Codex (GPT-6) | Vérifier les cas du niveau 2 et identifier l’erreur sur le séjour minimal. | Gardée. | J’ai corrigé `nuitsMinimum()` avec la condition proposée et j’ai fait un commit de correction. | J’ai testé R7 après correction. Codex a revérifié les trois valeurs avec PHP : 5, 3 et 3. | `2ee3b29`, `a2e4b7f` |
 | 6 | | Codex (GPT-6) | Comprendre pourquoi le devis affiche seulement « Demande acceptable » et où raccorder l’affichage. | Gardée (explication). | J’ai repéré le passage du devis du contrôleur à la vue pour l’intégration avec B. | Relecture du chemin de succès dans `DevisController` et des champs attendus par la vue. | |
+| 7 | | Codex (GPT-6) | M’aider à préparer la table de décision et à corriger mon calcul R13/R14. | Gardée en partie. | J’ai réfléchi aux paliers et écrit une première version de `calculer()`. Codex a mis en forme la table dans `NOTES.md` et proposé une version corrigée du calcul et de `penalitePct()`. J’ai repris ces propositions dans mon modèle. | Codex a rejoué les sept cas Rakoto et Vanille du TP. | `9ca1929` |
+| 8 | | Codex (GPT-6) | Relire mes méthodes SQL et mon contrôleur d’annulation. | Gardée. | J’ai écrit les premières versions des requêtes et du contrôleur. Codex a corrigé le nom de la colonne SQL, proposé les contrôles manquants dans le contrôleur et repéré les imports oubliés. J’ai ajouté les imports et vérifié que l’annulation fonctionnait. | Vérification de l’annulation logique et des refus sur une base de test par Codex. | `8de2d4c` |
+| 9 | | Codex (GPT-6) | M’aider à mieux raconter mon travail dans les fichiers Markdown et à rédiger les réponses 5 et 6. | Gardée. | J’ai tenu mon journal et réfléchi aux seuils et aux informations à conserver. Codex a rédigé la formulation des deux réponses dans `NOTES.md` et amélioré la présentation des essais dans mes journaux. | Vérification des seuils du TP et des données conservées dans la réservation annulée. | |
 
 ## Bilan personnel
 
-1. J’ai participé à la mise en place des règles dans le modèle et à l’affichage du résultat dans le contrôleur. Codex m’a proposé du code et des cas de test. J’ai vérifié moi-même avec `curl` qu’une demande pour le 30 février était refusée.
-2. Je peux expliquer le retour immédiat de R1 avec le cas du 30 février. On affiche le refus de date seul et on s’arrête avant de calculer la durée.
-3. Pour R3, cinq enfants comptent pour trois places. Avec deux adultes, il faut donc cinq places et Vanille en a quatre.
+1. Pendant une vérification avec Codex, un premier essai Vanille utilisait un net de 1 566 000 Ar et un versement de 546 000 Ar. Les montants ne correspondaient pas au TP. Le test a été refait avec les valeurs de l’énoncé, 1 458 000 Ar et 438 000 Ar, et les résultats correspondaient.
+2. J’ai écrit les premières versions du calcul, des requêtes et du contrôleur. La relecture m’a aidé à corriger le nom de la colonne de date, les imports et les refus à placer avant le calcul. J’ai ensuite vérifié que l’annulation fonctionnait.
+3. Je sais expliquer R13 et R14 : la nuit d’arrivée fixe les seuils, le net sert à calculer la pénalité et le montant déjà versé permet de savoir s’il faut rembourser le client ou s’il lui reste quelque chose à payer.
 
 ## Déclaration
 
-- [ ] Ce journal est complet : tous les usages de l’IA qui ont influencé mon travail y figurent.
-- [ ] Je peux expliquer l’ensemble du code livré.
+- [ ] J’ai relu ce journal et vérifié qu’il contient tous les usages de l’IA qui ont influencé mon code, mes essais et ma rédaction.
+- [ ] Je peux expliquer et modifier le code que je livre, y compris les corrections proposées avec l’aide de l’IA.
