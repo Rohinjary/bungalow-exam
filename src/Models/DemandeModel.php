@@ -32,7 +32,7 @@ class DemandeModel
             $erreurs[] = 'Le départ doit être strictement après l’arrivée.';
         }
 
-
+        // (R4)
         $nuits = Dates::ecartJours($d['arrivee'], $d['depart']);
 
         if ($nuits > 30) {
@@ -42,7 +42,25 @@ class DemandeModel
         if ($d['adultes'] < 1) {
             $erreurs[] = 'Il faut au moins un adulte.';
         }
-        
+        // (R3)
+        if ($bungalow === null) {
+            $erreurs[] = 'Bungalow inconnu.';
+        }
+
+        if ($d['enfants'] < 0) {
+            $erreurs[] = 'Le nombre d’enfants ne peut pas être négatif.';
+        }
+
+        if ($bungalow !== null && $d['adultes'] >= 0 && $d['enfants'] >= 0) {
+            $places = $d['adultes'] + intdiv($d['enfants'] + 1, 2);
+
+            if ($places > (int) $bungalow['capacite']) {
+                $erreurs[] = 'La capacité du bungalow est dépassée.';
+            }
+}
+
+
+
         return $erreurs;
     }
 }
