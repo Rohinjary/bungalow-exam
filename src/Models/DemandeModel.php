@@ -54,7 +54,7 @@ class DemandeModel
             $places = $d['adultes'] + intdiv($d['enfants'] + 1, 2);
 
             if ($places > (int) $bungalow['capacite']) {
-                $erreurs[] = 'La capacité du bungalow est dépassée.';
+                $erreurs[] = "Capacité dépassée : $places places demandées pour {$bungalow['capacite']}.";
             }
 }
 
