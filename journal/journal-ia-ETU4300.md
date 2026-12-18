@@ -15,6 +15,9 @@
 | 5 | 13h05 | Claude (Anthropic), Opus 5.5 | Squelette à trous pour compter les séjours terminés (R9) | Modifiée | J'ai complété les TODO ; ma première version était fausse (`TRIM(LOWER(email = :email))` et `depart = :jour`), corrigée après explication | Faly : 5, RAKOTO : 2, inconnu : 0 | `e0a6fb4` |
 | 6 | 13h20 | Claude (Anthropic), Opus 5.5 | Squelette à trous du devis : remises, taxe, acompte (R8 à R12) | Modifiée | J'ai complété les TODO 3 à 9 ; faute `$nuit` au lieu de `$nuits` corrigée ; TODO 10 et 11 donnés par l'IA et expliqués | Exemples A à H (prix provisoires) | `192fbb6` |
 | 7 | 13h55 | Claude (Anthropic), Opus 5.5 | Squelette à trous pour réafficher le devis dans la page | Modifiée | J'ai complété les TODO 12 et 13 | Page : exemple D, bouton « Réserver » | `1bcfc38` |
+| 8 | 15h00 | Claude (Anthropic), Opus 5.5 | Squelette à trous de la réservation sûre (BEGIN IMMEDIATE) | Modifiée | TODO complétés ; corrigé `exec()` sans `$this->db->` | Août 2027 réservé ; même séjour 2 fois : refus | `2b351b0` |
+| 9 | 15h30 | Claude (Anthropic), Opus 5.5 | Squelette à trous de la route POST /reserver | Modifiée | TODO complétés ; condition `filter_var` inversée corrigée | Nom vide et e-mail invalide : 2 refus | `ec87d48` |
+| 10 | 15h50 | Claude (Anthropic), Opus 5.5 | Squelette à trous de concurrence.php | Modifiée | TODO 11 et 12 complétés | (a) double réservation ; (b) database is locked puis 1 seule | `f572bab` |
 
 ## Bilan personnel (trois à cinq lignes)
 

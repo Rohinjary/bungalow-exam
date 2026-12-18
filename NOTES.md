@@ -32,12 +32,22 @@
 | 3 | R9 | E-mail « RAKOTO@exemple.mg » en majuscules ou avec espaces | Même client : LOWER(TRIM()) des deux côtés | Exemple D2 : 5 % |
 | 4 | R9 | Séjour dont le départ est le jour même | Compté comme terminé (`depart <= jour`) ; un séjour futur ne compte pas | Faly : 5 séjours, février 2027 non compté |
 | 5 | R12 | Arrivée exactement 7 jours après la date du jour | 30 % : seul un délai strictement inférieur à 7 exige le net entier | Calcul à la main ; exemple G (3 jours) : net entier |
+| 6 | R15 | Réservation avec nom vide ou e-mail invalide (champs facultatifs pour un simple devis) | Refusée : nom et e-mail valides obligatoires pour réserver (colonnes NOT NULL, e-mail utilisé pour la fidélité) | curl : deux refus affichés ensemble |
 
 ## Table de décision de l'annulation
 
-| Jours avant l'arrivée | Hors haute saison | Haute saison |
+| Saison de la nuit d’arrivée | Jours avant l’arrivée | Pénalité sur le net |
 |---|---|---|
-| | | |
+| Hors haute saison | 14 jours ou plus | 0 % |
+| Hors haute saison | 7 à 13 jours inclus | 30 % |
+| Hors haute saison | 2 à 6 jours inclus | 70 % |
+| Hors haute saison | 1 jour ou moins | 100 % |
+| Haute saison | 28 jours ou plus | 0 % |
+| Haute saison | 14 à 27 jours inclus | 30 % |
+| Haute saison | 4 à 13 jours inclus | 70 % |
+| Haute saison | 3 jours ou moins | 100 % |
+
+Un délai de 0 correspond au jour de l’arrivée. Un délai négatif correspond à une annulation après l’arrivée. Si la date d’annulation est égale ou postérieure à la date de départ, l’annulation est refusée avant le calcul.
 
 ## Réponses aux questions
 
@@ -49,11 +59,31 @@
 
 4. **Pourquoi 28 000 Ar de taxe pour 14 nuits ?** La taxe ne compte que les 7 premières nuits : 2 000 × 2 adultes × 7 = 28 000 Ar (R11). Elle n'est pas non plus réduite par la remise.
 
+5. Pour une arrivée le 14 juillet, on est encore en moyenne saison. À 13 jours de l’arrivée, la pénalité est de 30 %. Le 15 juillet marque le début de la haute saison. Les seuils sont doublés et 13 jours tombe dans le palier de 4 à 13 jours, donc la pénalité est de 70 %. On se base sur la nuit d’arrivée.
+
+6. Si on supprime la réservation, la gérante perd les dates du séjour et le montant que le client avait déjà versé. En gardant la ligne avec le statut `ANNULEE`, elle peut retrouver le dossier et vérifier le remboursement ou le reste dû. Le bungalow redevient disponible sur les dates libérées, si aucune autre réservation ou fermeture ne les bloque.
+
+7. **Séquence de la double réservation et rôle de BEGIN IMMEDIATE.**
+
+   Sans verrou :
+   | Temps | Client 1 | Client 2 |
+   |---|---|---|
+   | t1 | vérifie : Vanille libre | |
+   | t2 | | vérifie : Vanille libre (le client 1 n'a rien inséré) |
+   | t3 | insère sa réservation | |
+   | t4 | | insère sa réservation → double réservation |
+
+   Avec `BEGIN IMMEDIATE`, chaque client prend le verrou d'écriture **avant** de vérifier. À t2, le client 2 ne peut pas ouvrir sa transaction tant que le client 1 n'a pas fait `COMMIT` : il attend (ou est refusé avec « database is locked »). Quand il peut enfin vérifier, la réservation du client 1 est déjà enregistrée : il voit le bungalow occupé. La vérification et l'insertion forment un bloc que personne ne peut couper. Un `BEGIN` simple ne suffirait pas : il ne prend le verrou qu'au premier `INSERT`, donc après la vérification. Le script `concurrence.php` montre les deux cas.
+
 ## Bogue le plus instructif
 
-Cinq lignes : le symptôme, la cause, la correction.
+**Symptôme :** une réservation semblait acceptée, mais n'apparaissait pas dans la liste, et la réservation suivante était bloquée (« database is locked »).
+**Cause :** dans `reserver()`, `exec('COMMIT')` était écrit sans `$this->db->`. C'est alors la fonction PHP `exec()` qui lance une commande système, pas SQLite : la transaction n'était jamais validée ni annulée, et le verrou restait pris.
+**Correction :** `$this->db->exec('COMMIT')` et `$this->db->exec('ROLLBACK')`, sur les trois sorties de la méthode (succès, occupé, exception).
+**Leçon :** toute sortie d'une transaction doit la fermer, et une erreur silencieuse est la plus dangereuse.
 
 ## Captures d'écran
 
 - `captures/devis.png` : devis Ylang 13 → 15 février 2027, nuit du samedi majorée (week-end)
 - `captures/refus.png` : Ylang 13 → 15 janvier 2027, bungalow occupé
+- `captures/reservation.png` : réservation Vanille 10 → 15 août 2027 enregistrée (net 1 458 000, acompte 438 000)

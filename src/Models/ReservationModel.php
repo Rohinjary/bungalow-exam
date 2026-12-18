@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace Bungalows\Models;
 
 use PDO;
-use RuntimeException;
+use Throwable;
 
 class ReservationModel
 {
@@ -57,19 +57,59 @@ class ReservationModel
 
     public function trouver(int $id): ?array
     {
-        return null; // TODO A niveau 3
+        $stmt = $this->db->prepare('SELECT * FROM reservation WHERE id = ?');
+        $stmt->execute([$id]);
+        $reservation = $stmt->fetch();
+        return $reservation ?: null;
     }
 
     public function marquerAnnulee(int $id, int $penalite, int $remboursement, string $date): void
     {
-        // TODO A niveau 3
+        $stmt = $this->db->prepare(
+            "UPDATE reservation
+                SET statut = 'ANNULEE',
+                    penalite = :penalite,
+                    remboursement = :remboursement,
+                    annulee_le = :date
+                WHERE id = :id"
+        );
+        $stmt->execute([
+            'id' => $id,
+            'penalite' => $penalite,
+            'remboursement' => $remboursement,
+            'date' => $date,
+        ]);
     }
 
-    // ---- B niveau 3 : réservation sûre (R15) ----
 
-    /** Enregistre la réservation et renvoie son id. Exception si le bungalow est pris. */
-    public function reserver(array $d, array $devis, string $jour): int
+     public function inserer(array $d, array $devis, string $jour): int
     {
-        throw new RuntimeException('Réservation : à faire au niveau 3.'); // TODO B niveau 3
+        $stmt = $this->db->prepare(
+            "INSERT INTO reservation
+                (id_bungalow, nom_client, email, arrivee, depart, adultes, enfants, statut, net, taxe, verse, cree_le)
+             VALUES (?, ?, ?, ?, ?, ?, ?, 'CONFIRMEE', ?, ?, ?, ?)"
+        );
+        $stmt->execute([
+            $d['id_bungalow'], $d['nom_client'], $d['email'], $d['arrivee'], $d['depart'],
+            $d['adultes'], $d['enfants'], $devis['net'], $devis['taxe'], $devis['acompte'], $jour,
+        ]);
+        return (int)$this->db->lastInsertId();
+    }
+
+        public function reserver(array $d, array $devis, string $jour): ?int
+    {
+        $this->db->exec('BEGIN IMMEDIATE');
+        try {
+            if (!$this->estDisponible($d['id_bungalow'], $d['arrivee'], $d['depart'])) {
+                $this->db->exec('ROLLBACK');
+                return null;
+            }
+            $id = $this->inserer($d, $devis, $jour);
+            $this->db->exec('COMMIT');
+            return $id;
+        } catch (Throwable $e) {
+            $this->db->exec('ROLLBACK');
+            throw $e;
+        }
     }
 }
