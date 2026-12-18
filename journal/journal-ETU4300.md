@@ -19,6 +19,7 @@
 | 9 | 18/12 15h45 | 3 | Route POST /reserver, contrôles refaits côté serveur | `ec87d48` | Nom vide et e-mail invalide : 2 refus | Condition `filter_var` inversée, corrigée |
 | 10 | 18/12 15h55 | 3 | Script concurrence.php (deux connexions) | `f572bab` | (a) 2 réservations sans verrou ; (b) database is locked puis occupé, 1 seule réservation | |
 | 11 | 18/12 16h00 | 3 | Question 7, cas limite, capture réservation | `74f5c33` | concurrence.php collé en preuve dans NOTES.md | |
+| 12 | 18/12 16h20 | 3 | Tests de fin de niveau 3 sur dev (base neuve) | — | 7 annulations du sujet, déjà annulée, séjour terminé, recréation après annulation, R9 : 2 / 3 / 2 | Tout conforme |
 
 ## Relectures croisées
 
@@ -28,7 +29,7 @@
 |---|---|---|---|
 | 1 | `5e6f482` | Validation conforme aux 8 essais (date invalide seule, R3 et R4 cumulés) ; le refus de capacité ne donne pas le nombre de places demandées : proposé « Capacité dépassée : X places demandées pour Y. » | `6eb30c7` |
 | 2 | `0432280` | Saisons, week-end et séjour minimal conformes (bornes incluses, 5 nuits prioritaire) ; le coefficient 150 est écrit en dur dans coefficientSaison et estHauteSaison : proposé des constantes HAUTE, MOYENNE, BASSE | |
-| 3 | | | |
+| 3 | `8de2d4c` | Annulations conformes aux 7 essais du sujet (seuils doublés en haute saison sur la seule nuit d'arrivée) ; le message affiche « 136800 Ar » sans séparateur : proposé number_format($montant, 0, ',', ' ') comme dans la page | |
 
 ## Étiquettes de fin de niveau posées par moi
 
