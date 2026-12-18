@@ -10,9 +10,25 @@ use Bungalows\Dates;
 class TarifModel
 {
     /** 150 (haute), 120 (moyenne) ou 100 (basse). */
-    public static function coefficientSaison(string $nuit): int
-    {
-        return 100; // TODO A niveau 2
+    public static function coefficientSaison(string $nuit): int{
+        $moisJour = substr($nuit, 5);
+
+        if (
+            ($moisJour >= '07-15' && $moisJour <= '09-15')
+            || $moisJour >= '12-15'
+            || $moisJour <= '01-05'
+        ) {
+            return 150;
+        }
+
+        if (
+            ($moisJour >= '05-01' && $moisJour <= '07-14')
+            || ($moisJour >= '09-16' && $moisJour <= '11-30')
+        ) {
+            return 120;
+        }
+
+        return 100;
     }
 
     public static function estHauteSaison(string $nuit): bool
@@ -21,9 +37,10 @@ class TarifModel
     }
 
     /** 120 pour les nuits du vendredi et du samedi, sinon 100. */
-    public static function coefficientWeekend(string $nuit): int
-    {
-        return 100; // TODO A niveau 2
+    public static function coefficientWeekend(string $nuit): int{
+        $jourSemaine = (int) Dates::lire($nuit)->format('N');
+
+        return ($jourSemaine === 5 || $jourSemaine === 6) ? 120 : 100;
     }
 
     public static function prixNuit(int $base, string $nuit): int
@@ -42,8 +59,21 @@ class TarifModel
     }
 
     /** 5, 3 ou 1 nuit(s) minimum. */
-    public static function nuitsMinimum(array $nuits): int
-    {
-        return 1; // TODO A niveau 2
+    public static function nuitsMinimum(array $nuits): int{
+        $minimum = 1;
+
+        foreach ($nuits as $nuit) {
+            $moisJour = substr($nuit, 5);
+
+            if ($moisJour >= '12-24' || $moisJour <= '01-01') {
+                return 5;
+            }
+
+            if (self::estHauteSaison($nuit)) {
+                $minimum = 3;
+            }
+        }
+
+        return $minimum;
     }
 }
