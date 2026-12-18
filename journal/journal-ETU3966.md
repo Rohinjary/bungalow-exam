@@ -16,12 +16,17 @@
 | 6 | 18/12 13h28 | 2 | Prix d’une nuit avec week-end (R6) | `30de2d2` | Vanille : 180 000 Ar le 4 février, 216 000 Ar le 5 février et 324 000 Ar le 16 juillet. | |
 | 7 | 18/12 13h30 | 2 | Vérification du détail nuit par nuit | `b08aacd` | Les nombres de nuits et les sous-totaux des neuf exemples A à H correspondent au TP. | |
 | 8 | 18/12 13h47–13h56 | 2 | Contrôle du séjour minimal et correction des périodes (R7) | `2ee3b29`, `a2e4b7f` | Après correction : minimum de 5 nuits du 24 au 27 décembre, de 3 nuits du 14 au 16 juillet. Séjour du 20 au 23 décembre accepté. | La première version donnait 1 à Noël et 5 en juillet. |
+| 9 | 18/12 14h50–15h34 | 3 | Calcul de la pénalité d’annulation (R13 et R14) | `9ca1929` | Sept cas rejoués dans le modèle avec Codex. Rakoto : 0 %, 30 %, 70 %. Vanille : 0 %, 70 %, 70 %, 100 %. Les montants correspondent au TP. | La saison dépend de la nuit d’arrivée. |
+| 10 | 18/12 15h37–15h55 | 3 | Annulation logique et route POST annuler | `8de2d4c` | Annulation vérifiée après ajout des imports. Rakoto le 3 janvier : 136 800 Ar de pénalité, 200 Ar remboursés. Codex a aussi vérifié les refus sur une copie du projet. | La réservation reste en base au statut `ANNULEE` et libère le créneau. |
+| 11 | 18/12 | 3 | Réponses aux questions 5 et 6 dans NOTES.md | | Relecture des seuils du 14 et du 15 juillet et de la règle d’annulation logique. | Réponses mises en forme avec Codex. |
 
 ## Relectures croisées
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
 | 1 | `f19d33a` | Relecture de R2 : les comparaisons strictes permettent d’arriver le jour du départ précédent. La requête vérifie aussi les fermetures. | `4b42a79` (assemblage sur `dev`) |
+| 2 | `192fbb6`, `1bcfc38` | Vérifié après assemblage : dans le cas C, la remise de durée de 10 % l’emporte sur la fidélité de 8 %. Dans le cas E, la haute saison rend la fidélité inapplicable. Le détail par nuit s’affiche sur le devis. | `05e2fb1` (assemblage sur `dev`) |
+| 3 | | Relecture à faire après réception de la partie B sur la réservation sûre. | |
 
 ## Étiquettes de fin de niveau posées par moi
 
