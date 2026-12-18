@@ -27,6 +27,6 @@
 
 | Niveau | Étiquette Git | Hash |
 |---|---|---|
-| 1 | `niveau-1` (à poser après l’intégration sur `main`) | `4b42a79` (assemblage sur `dev`) |
+| 1 | `niveau-1` | `1ead324` |
 | 2 | | |
 | 3 | | |
