@@ -32,6 +32,17 @@ class DemandeModel
             $erreurs[] = 'Le départ doit être strictement après l’arrivée.';
         }
 
+
+        $nuits = Dates::ecartJours($d['arrivee'], $d['depart']);
+
+        if ($nuits > 30) {
+            $erreurs[] = 'Le séjour ne peut pas dépasser 30 nuits.';
+        }
+
+        if ($d['adultes'] < 1) {
+            $erreurs[] = 'Il faut au moins un adulte.';
+        }
+        
         return $erreurs;
     }
 }
