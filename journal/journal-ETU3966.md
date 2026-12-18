@@ -14,6 +14,8 @@
 | 4 | 18/12 12h22 | 1 | Affichage des refus et du résultat sur POST devis | `8719122` | « Demande acceptable » affiché pour une demande valide. Les trois refus durée, adulte et capacité s’affichent ensemble. Une date invalide affiche un seul refus. | |
 | 5 | 18/12 13h20 | 2 | Saison de chaque nuit (R5) | `0432280` | Exemples C, D, D2, E | Fidélité absente en haute saison, testée sur E |
 | 6 | 18/12 13h30 | 2 | Prix d'une nuit avec week-end (R6) | `30de2d2` | Exemples G et H | Acompte arrondi au millier supérieur |
+| 7 | 18/12 13h35 | 2 |  Vérification du détail nuit par nuit | `b08aacd` | Exemples G et H | Acompte arrondi au millier supérieur |
+| 8 | 18/12 13h35 | 2 |  Vérification du détail nuit par nuit | `b08aacd` | Exemples G et H | Acompte arrondi au millier supérieur |
 
 ## Relectures croisées
 
