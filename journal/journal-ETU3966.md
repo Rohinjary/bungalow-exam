@@ -19,12 +19,12 @@
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
-| 1 | `91d2e6c` | Le contrôle de date mélange lecture et règle métier : séparer | `2a6b9c0` |
+| 1 | `f19d33a` | Relecture de R2 : les comparaisons strictes permettent d’arriver le jour du départ précédent. La requête vérifie aussi les fermetures. | `4b42a79` (assemblage sur `dev`) |
 
 ## Étiquettes de fin de niveau posées par moi
 
 | Niveau | Étiquette Git | Hash |
 |---|---|---|
-| 1 | | |
+| 1 | `niveau-1` (à poser après l’intégration sur `main`) | `4b42a79` (assemblage sur `dev`) |
 | 2 | `niveau-2` | `f6e07c3` |
 | 3 | | |
