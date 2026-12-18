@@ -18,6 +18,7 @@
 | 8 | 15h00 | Claude (Anthropic), Opus 5.5 | Squelette à trous de la réservation sûre (BEGIN IMMEDIATE) | Modifiée | TODO complétés ; corrigé `exec()` sans `$this->db->` | Août 2027 réservé ; même séjour 2 fois : refus | `2b351b0` |
 | 9 | 15h30 | Claude (Anthropic), Opus 5.5 | Squelette à trous de la route POST /reserver | Modifiée | TODO complétés ; condition `filter_var` inversée corrigée | Nom vide et e-mail invalide : 2 refus | `ec87d48` |
 | 10 | 15h50 | Claude (Anthropic), Opus 5.5 | Squelette à trous de concurrence.php | Modifiée | TODO 11 et 12 complétés | (a) double réservation ; (b) database is locked puis 1 seule | `f572bab` |
+| 11 | 16h30 | Claude (Anthropic), Opus 5.5 | Déclencheur SQL CHEVAUCHEMENT, script de démonstration et argumentation de la question bonus | Gardée | Relu ; condition vérifiée identique à compterConflits du niveau 1 | Second INSERT refusé, 1 seule réservation | `3cdb2ff` |
 
 ## Bilan personnel (trois à cinq lignes)
 

@@ -20,7 +20,8 @@
 | 10 | 18/12 15h55 | 3 | Script concurrence.php (deux connexions) | `f572bab` | (a) 2 réservations sans verrou ; (b) database is locked puis occupé, 1 seule réservation | |
 | 11 | 18/12 16h00 | 3 | Question 7, cas limite, capture réservation | `74f5c33` | concurrence.php collé en preuve dans NOTES.md | |
 | 12 | 18/12 16h20 | 3 | Tests de fin de niveau 3 sur dev (base neuve) | — | 7 annulations du sujet, déjà annulée, séjour terminé, recréation après annulation, R9 : 2 / 3 / 2 | Tout conforme |
-
+| 13 | 18/12 16h40 | Bonus | Déclencheur CHEVAUCHEMENT (bonus B) | `3cdb2ff` | 2 INSERT directs : le second refusé, 1 seule réservation | Arrivée le jour d'un départ et réservation annulée : non bloquées |
+| 14 | 18/12 16h45 | Bonus | Script de démonstration et question bonus | `5d26243` | php bonus-declencheur.php | |
 ## Relectures croisées
 
 À la fin de chaque niveau, relisez le code de votre binôme et notez ici une remarque.
