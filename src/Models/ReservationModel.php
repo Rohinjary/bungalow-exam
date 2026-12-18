@@ -12,11 +12,28 @@ class ReservationModel
     {
     }
 
-    // ---- B niveau 1 : disponibilité (R2) ----
-
     public function compterConflits(int $idBungalow, string $arrivee, string $depart, ?int $ignorer = null): int
     {
-        return 0; // TODO B niveau 1
+        $sql = "SELECT
+                    (SELECT COUNT(*) FROM reservation
+                      WHERE id_bungalow = :bungalow
+                        AND statut = 'CONFIRMEE'
+                        AND arrivee < :depart
+                        AND depart > :arrivee
+                        AND (:ignorer IS NULL OR id <> :ignorer))
+                  + (SELECT COUNT(*) FROM fermeture
+                      WHERE id_bungalow = :bungalow
+                        AND debut < :depart
+                        AND fin > :arrivee)";
+
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute([
+            'bungalow' => $idBungalow,
+            'arrivee' => $arrivee,
+            'depart' => $depart,
+            'ignorer' => $ignorer,
+        ]);
+        return (int) $stmt->fetchColumn();
     }
 
     public function estDisponible(int $idBungalow, string $arrivee, string $depart, ?int $ignorer = null): bool
