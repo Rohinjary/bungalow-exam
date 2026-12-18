@@ -57,12 +57,28 @@ class ReservationModel
 
     public function trouver(int $id): ?array
     {
-        return null; // TODO A niveau 3
+        $stmt = $this->db->prepare('SELECT * FROM reservation WHERE id = ?');
+        $stmt->execute([$id]);
+        $reservation = $stmt->fetch();
+        return $reservation ?: null;
     }
 
     public function marquerAnnulee(int $id, int $penalite, int $remboursement, string $date): void
     {
-        // TODO A niveau 3
+        $stmt = $this->db->prepare(
+            "UPDATE reservation
+                SET statut = 'ANNULEE',
+                    penalite = :penalite,
+                    remboursement = :remboursement,
+                    annulee_le = :date
+                WHERE id = :id"
+        );
+        $stmt->execute([
+            'id' => $id,
+            'penalite' => $penalite,
+            'remboursement' => $remboursement,
+            'date' => $date,
+        ]);
     }
 
     // ---- B niveau 3 : réservation sûre (R15) ----

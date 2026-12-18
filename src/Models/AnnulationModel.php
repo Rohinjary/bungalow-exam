@@ -2,6 +2,8 @@
 declare(strict_types=1);
 
 namespace Bungalows\Models;
+use Bungalows\Calcul;
+use Bungalows\Dates;
 
 /** Pénalité d'annulation (R13, R14). Personne A, niveau 3. */
 class AnnulationModel
