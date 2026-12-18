@@ -1,0 +1,21 @@
+# Dependances Composer (on les recupere avec composer install)
+vendor/
+
+# Base SQLite (recreee automatiquement au premier lancement)
+data/*.sqlite
+data/*.sqlite-journal
+data/*.sqlite-wal
+data/*.sqlite-shm
+
+# Base temporaire du script concurrence.php, si elle est creee hors de data/
+*.sqlite
+
+# Editeurs et systeme
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Fichiers locaux eventuels (secrets, config perso)
+*.local.php
+.env

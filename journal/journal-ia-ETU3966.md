@@ -1,24 +1,24 @@
-# Journal d'usage de l'IA individuel (exemple rempli)
+# Journal d'usage de l'IA individuel
 
-**Nom et prénom :** RASOA Miora
-**Numéro étudiant :** ETU2
-**Binôme avec :** RAKOTO Andrianina (ETU1)
+**Nom et prénom :** RAZANAJATOVO ANDRIANIMERINA Rohinjary
+**Numéro étudiant :** ETU3966
+**Binôme avec :** ANDRIANARIVONINOMBANA Ny Hanja Navalona (ETU4300)
 
 ## Journal
 
-| N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
+| N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d’essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
-| 1 | 10h50 | Assistant X, modèle Y | Différence entre `BEGIN` et `BEGIN IMMEDIATE` en SQLite | Gardée (explication) | Aucune, réécrit à ma façon dans `NOTES.md` | Essai à la main avec deux connexions | `4e1f9a2` |
-| 2 | 12h30 | Assistant X, modèle Y | Écrire tout le calcul du devis | **Rejetée** | Code à base de nombres à virgule : réécrit en entiers | Vanille vendredi 5 février : 216 000 Ar | `18f7a5d` |
-| 3 | 13h40 | Assistant X, modèle Y | Cas de test pour la remise de fidélité | Modifiée | Un cas donnait 5 % en haute saison, contraire à R9 : supprimé | Exemples C, D, D2, E de l'énoncé | `3b5a8f1` |
+| 1 | | Codex (GPT-6) | Expliquer les règles R1, R4 et R3 et proposer du code PHP pour les appliquer dans `DemandeModel`. | Gardée en grande partie. | J’ai travaillé sur les contrôles de dates, de durée et de capacité à partir des propositions de Codex. J’ai fait un commit par règle pour suivre mes changements. | J’ai envoyé le 30 février avec `curl` et obtenu le message de date invalide. | `1882432`, `c9b04e6`, `5e6f482` |
+| 2 | | Codex (GPT-6) | Montrer comment transmettre les refus ou le message de succès à la vue dans `devis()`. | Gardée. | J’ai travaillé sur `devis()` en m’appuyant sur l’exemple de Codex pour passer la saisie, les refus et le message de succès à la vue. | Relecture de l’appel à `analyser()` et du passage de `saisie` et `resultat` à `page()`. | `8719122` |
+| 3 | | Codex (GPT-6) | Relire les quatre tâches intégrées, rejouer les essais et m’aider à mettre à jour mes journaux. | Gardée. | J’ai fourni mon résultat `curl` et demandé une relecture après l’intégration. | Codex a rejoué les 8 cas du TP et 4 essais complémentaires avec PHP 8.1. | `1882432`, `c9b04e6`, `5e6f482`, `8719122` (commits relus) |
 
 ## Bilan personnel
 
-1. L'IA a écrit le devis avec des nombres à virgule. Le résultat donnait 215 999,99 au lieu de 216 000 sur une nuit de week-end.
-2. J'ai compris pourquoi la transaction doit commencer avant la vérification de disponibilité.
-3. R10 : les remises ne se cumulent pas, la plus forte gagne, la longue durée l'emporte à égalité.
+1. J’ai participé à la mise en place des règles dans le modèle et à l’affichage du résultat dans le contrôleur. Codex m’a proposé du code et des cas de test. J’ai vérifié moi-même avec `curl` qu’une demande pour le 30 février était refusée.
+2. Je peux expliquer le retour immédiat de R1 avec le cas du 30 février. On affiche le refus de date seul et on s’arrête avant de calculer la durée.
+3. Pour R3, cinq enfants comptent pour trois places. Avec deux adultes, il faut donc cinq places et Vanille en a quatre.
 
 ## Déclaration
 
-- [x] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
-- [x] Je peux expliquer l'ensemble du code livré.
+- [ ] Ce journal est complet : tous les usages de l’IA qui ont influencé mon travail y figurent.
+- [ ] Je peux expliquer l’ensemble du code livré.
