@@ -14,7 +14,11 @@
 | 4 | 18/12 13h30 | 2 | Séjours terminés du client par e-mail (R9) | `e0a6fb4` | Faly : 5, RAKOTO (majuscules) : 2, inconnu : 0 | Séjour futur non compté |
 | 5 | 18/12 13h45 | 2 | Remises non cumulables, taxe, acompte (R8 à R12) | `192fbb6` | Exemples A à H conformes au sujet (9 sur 9) | |
 | 6 | 18/12 13h50 | 2 | Affichage du devis complet et du détail nuit par nuit | `1bcfc38` | Page : exemple D, bouton « Réserver » affiché | |
-| 7 | 18/12 14h10 | 2 | Questions 3 et 4, cas limites R9 et R12 dans NOTES.md | `<hash>` | | |
+| 7 | 18/12 14h10 | 2 | Questions 3 et 4, cas limites R9 et R12 dans NOTES.md | `bf51679` | | |
+| 8 | 18/12 15h30 | 3 | Réservation dans une transaction BEGIN IMMEDIATE (R15) | `2b351b0` | Août 2027 : net 1 458 000, versé 438 000 ; même séjour 2 fois : refus | `exec()` sans `$this->db->` corrigé |
+| 9 | 18/12 15h45 | 3 | Route POST /reserver, contrôles refaits côté serveur | `ec87d48` | Nom vide et e-mail invalide : 2 refus | Condition `filter_var` inversée, corrigée |
+| 10 | 18/12 15h55 | 3 | Script concurrence.php (deux connexions) | `f572bab` | (a) 2 réservations sans verrou ; (b) database is locked puis occupé, 1 seule réservation | |
+| 11 | 18/12 16h00 | 3 | Question 7, cas limite, capture réservation | `74f5c33` | concurrence.php collé en preuve dans NOTES.md | |
 
 ## Relectures croisées
 

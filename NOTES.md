@@ -32,6 +32,7 @@
 | 3 | R9 | E-mail « RAKOTO@exemple.mg » en majuscules ou avec espaces | Même client : LOWER(TRIM()) des deux côtés | Exemple D2 : 5 % |
 | 4 | R9 | Séjour dont le départ est le jour même | Compté comme terminé (`depart <= jour`) ; un séjour futur ne compte pas | Faly : 5 séjours, février 2027 non compté |
 | 5 | R12 | Arrivée exactement 7 jours après la date du jour | 30 % : seul un délai strictement inférieur à 7 exige le net entier | Calcul à la main ; exemple G (3 jours) : net entier |
+| 6 | R15 | Réservation avec nom vide ou e-mail invalide (champs facultatifs pour un simple devis) | Refusée : nom et e-mail valides obligatoires pour réserver (colonnes NOT NULL, e-mail utilisé pour la fidélité) | curl : deux refus affichés ensemble |
 
 ## Table de décision de l'annulation
 
@@ -62,11 +63,27 @@ Un délai de 0 correspond au jour de l’arrivée. Un délai négatif correspond
 
 6. Si on supprime la réservation, la gérante perd les dates du séjour et le montant que le client avait déjà versé. En gardant la ligne avec le statut `ANNULEE`, elle peut retrouver le dossier et vérifier le remboursement ou le reste dû. Le bungalow redevient disponible sur les dates libérées, si aucune autre réservation ou fermeture ne les bloque.
 
+7. **Séquence de la double réservation et rôle de BEGIN IMMEDIATE.**
+
+   Sans verrou :
+   | Temps | Client 1 | Client 2 |
+   |---|---|---|
+   | t1 | vérifie : Vanille libre | |
+   | t2 | | vérifie : Vanille libre (le client 1 n'a rien inséré) |
+   | t3 | insère sa réservation | |
+   | t4 | | insère sa réservation → double réservation |
+
+   Avec `BEGIN IMMEDIATE`, chaque client prend le verrou d'écriture **avant** de vérifier. À t2, le client 2 ne peut pas ouvrir sa transaction tant que le client 1 n'a pas fait `COMMIT` : il attend (ou est refusé avec « database is locked »). Quand il peut enfin vérifier, la réservation du client 1 est déjà enregistrée : il voit le bungalow occupé. La vérification et l'insertion forment un bloc que personne ne peut couper. Un `BEGIN` simple ne suffirait pas : il ne prend le verrou qu'au premier `INSERT`, donc après la vérification. Le script `concurrence.php` montre les deux cas.
+
 ## Bogue le plus instructif
 
-Cinq lignes : le symptôme, la cause, la correction.
+**Symptôme :** une réservation semblait acceptée, mais n'apparaissait pas dans la liste, et la réservation suivante était bloquée (« database is locked »).
+**Cause :** dans `reserver()`, `exec('COMMIT')` était écrit sans `$this->db->`. C'est alors la fonction PHP `exec()` qui lance une commande système, pas SQLite : la transaction n'était jamais validée ni annulée, et le verrou restait pris.
+**Correction :** `$this->db->exec('COMMIT')` et `$this->db->exec('ROLLBACK')`, sur les trois sorties de la méthode (succès, occupé, exception).
+**Leçon :** toute sortie d'une transaction doit la fermer, et une erreur silencieuse est la plus dangereuse.
 
 ## Captures d'écran
 
 - `captures/devis.png` : devis Ylang 13 → 15 février 2027, nuit du samedi majorée (week-end)
 - `captures/refus.png` : Ylang 13 → 15 janvier 2027, bungalow occupé
+- `captures/reservation.png` : réservation Vanille 10 → 15 août 2027 enregistrée (net 1 458 000, acompte 438 000)
