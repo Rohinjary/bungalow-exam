@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace Bungalows\Models;
 
+use Bungalows\Dates;
 use PDO;
 use Throwable;
 
@@ -41,6 +42,24 @@ class ReservationModel
         return $this->compterConflits($idBungalow, $arrivee, $depart, $ignorer) === 0;
     }
 
+    public function prochaineArriveeLibre(int $idB, int $nuits, string $debut): ?string{
+        $dateDebut = Dates::lire($debut);
+        if ($dateDebut === null || $nuits < 1) {
+            return null;
+        }
+
+        $limite = $dateDebut->modify('+1 year')->format('Y-m-d');
+
+        for ($arrivee = $debut; $arrivee < $limite; $arrivee = Dates::ajouter($arrivee, 1)) {
+            $depart = Dates::ajouter($arrivee, $nuits);
+
+            if ($this->compterConflits($idB, $arrivee, $depart) === 0) {
+                return $arrivee;
+            }
+        }
+
+        return null;
+    }
     public function sejoursTermines(string $email, string $jour): int
     {
         $stmt = $this->db->prepare(
