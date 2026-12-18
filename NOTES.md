@@ -5,12 +5,12 @@
 
 ## Répartition du travail
 
-| Niveau | Personne A | Personne B |
-|---|---|---|
-| 1 | Validation de la demande (R1, R3, R4) | Disponibilité (R2) : requête de chevauchement, option d'exclusion |
-| 2 | Saisons, week-end, prix des nuits, séjour minimal (R5 à R7) | Séjours terminés, remises, taxe, acompte (R8 à R12) |
-| 3 | Annulation et table de décision (R13, R14) | Réservation sûre (R9, R15), concurrence.php |
-| Bonus | Prochaine arrivée libre | Déclencheur CHEVAUCHEMENT |
+| Niveau | Personne A                                                  | Personne B                                                        |
+| ------ | ----------------------------------------------------------- | ----------------------------------------------------------------- |
+| 1      | Validation de la demande (R1, R3, R4)                       | Disponibilité (R2) : requête de chevauchement, option d'exclusion |
+| 2      | Saisons, week-end, prix des nuits, séjour minimal (R5 à R7) | Séjours terminés, remises, taxe, acompte (R8 à R12)               |
+| 3      | Annulation et table de décision (R13, R14)                  | Réservation sûre (R9, R15), concurrence.php                       |
+| Bonus  | Prochaine arrivée libre                                     | Déclencheur CHEVAUCHEMENT                                         |
 
 ## Architecture choisie
 
@@ -25,27 +25,27 @@
 
 ## Cas limites repérés (au moins 5)
 
-| N° | Exigence | Cas limite | Décision prise | Comment vérifié |
-|---|---|---|---|---|
-| 1 | R2 | Arrivée le jour du départ d'un autre client (Ylang 16 → 18 après Rasoa 14 → 16) | Accepté : inégalités strictes `<` et `>` | Essai curl : accepté |
-| 2 | R2 | Départ le jour du début d'une fermeture (Vanille 27 février → 1er mars) | Accepté : `fin` et `debut` traités comme départ et arrivée | Essai curl : accepté ; 2 → 4 mars refusé |
-| 3 | R9 | E-mail « RAKOTO@exemple.mg » en majuscules ou avec espaces | Même client : LOWER(TRIM()) des deux côtés | Exemple D2 : 5 % |
-| 4 | R9 | Séjour dont le départ est le jour même | Compté comme terminé (`depart <= jour`) ; un séjour futur ne compte pas | Faly : 5 séjours, février 2027 non compté |
-| 5 | R12 | Arrivée exactement 7 jours après la date du jour | 30 % : seul un délai strictement inférieur à 7 exige le net entier | Calcul à la main ; exemple G (3 jours) : net entier |
-| 6 | R15 | Réservation avec nom vide ou e-mail invalide (champs facultatifs pour un simple devis) | Refusée : nom et e-mail valides obligatoires pour réserver (colonnes NOT NULL, e-mail utilisé pour la fidélité) | curl : deux refus affichés ensemble |
+| N°  | Exigence | Cas limite                                                                             | Décision prise                                                                                                  | Comment vérifié                                     |
+| --- | -------- | -------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
+| 1   | R2       | Arrivée le jour du départ d'un autre client (Ylang 16 → 18 après Rasoa 14 → 16)        | Accepté : inégalités strictes `<` et `>`                                                                        | Essai curl : accepté                                |
+| 2   | R2       | Départ le jour du début d'une fermeture (Vanille 27 février → 1er mars)                | Accepté : `fin` et `debut` traités comme départ et arrivée                                                      | Essai curl : accepté ; 2 → 4 mars refusé            |
+| 3   | R9       | E-mail « RAKOTO@exemple.mg » en majuscules ou avec espaces                             | Même client : LOWER(TRIM()) des deux côtés                                                                      | Exemple D2 : 5 %                                    |
+| 4   | R9       | Séjour dont le départ est le jour même                                                 | Compté comme terminé (`depart <= jour`) ; un séjour futur ne compte pas                                         | Faly : 5 séjours, février 2027 non compté           |
+| 5   | R12      | Arrivée exactement 7 jours après la date du jour                                       | 30 % : seul un délai strictement inférieur à 7 exige le net entier                                              | Calcul à la main ; exemple G (3 jours) : net entier |
+| 6   | R15      | Réservation avec nom vide ou e-mail invalide (champs facultatifs pour un simple devis) | Refusée : nom et e-mail valides obligatoires pour réserver (colonnes NOT NULL, e-mail utilisé pour la fidélité) | curl : deux refus affichés ensemble                 |
 
 ## Table de décision de l'annulation
 
 | Saison de la nuit d’arrivée | Jours avant l’arrivée | Pénalité sur le net |
-|---|---|---|
-| Hors haute saison | 14 jours ou plus | 0 % |
-| Hors haute saison | 7 à 13 jours inclus | 30 % |
-| Hors haute saison | 2 à 6 jours inclus | 70 % |
-| Hors haute saison | 1 jour ou moins | 100 % |
-| Haute saison | 28 jours ou plus | 0 % |
-| Haute saison | 14 à 27 jours inclus | 30 % |
-| Haute saison | 4 à 13 jours inclus | 70 % |
-| Haute saison | 3 jours ou moins | 100 % |
+| --------------------------- | --------------------- | ------------------- |
+| Hors haute saison           | 14 jours ou plus      | 0 %                 |
+| Hors haute saison           | 7 à 13 jours inclus   | 30 %                |
+| Hors haute saison           | 2 à 6 jours inclus    | 70 %                |
+| Hors haute saison           | 1 jour ou moins       | 100 %               |
+| Haute saison                | 28 jours ou plus      | 0 %                 |
+| Haute saison                | 14 à 27 jours inclus  | 30 %                |
+| Haute saison                | 4 à 13 jours inclus   | 70 %                |
+| Haute saison                | 3 jours ou moins      | 100 %               |
 
 Un délai de 0 correspond au jour de l’arrivée. Un délai négatif correspond à une annulation après l’arrivée. Si la date d’annulation est égale ou postérieure à la date de départ, l’annulation est refusée avant le calcul.
 
@@ -74,6 +74,20 @@ Un délai de 0 correspond au jour de l’arrivée. Un délai négatif correspond
    | t4 | | insère sa réservation → double réservation |
 
    Avec `BEGIN IMMEDIATE`, chaque client prend le verrou d'écriture **avant** de vérifier. À t2, le client 2 ne peut pas ouvrir sa transaction tant que le client 1 n'a pas fait `COMMIT` : il attend (ou est refusé avec « database is locked »). Quand il peut enfin vérifier, la réservation du client 1 est déjà enregistrée : il voit le bungalow occupé. La vérification et l'insertion forment un bloc que personne ne peut couper. Un `BEGIN` simple ne suffirait pas : il ne prend le verrou qu'au premier `INSERT`, donc après la vérification. Le script `concurrence.php` montre les deux cas.
+
+   **Question bonus. Le déclencheur rend-il `BEGIN IMMEDIATE` inutile ?**
+
+Non, les deux se complètent.
+
+- Ce que le déclencheur garantit : aucune ligne CONFIRMEE qui chevauche ne peut entrer dans la table, quel que soit le programme qui fait l'INSERT (application, script, commande à la main). Comme SQLite n'accepte qu'un seul écrivain à la fois, son contrôle et l'insertion forment un tout : c'est le dernier filet de sécurité.
+- Ce qu'il ne fait pas :
+  1. il ne connaît pas les fermetures (travaux de toiture), que seule l'application contrôle ;
+  2. il ne surveille que les INSERT, pas un UPDATE qui déplacerait les dates d'un séjour (modification) ;
+  3. il refuse par une erreur technique (« CHEVAUCHEMENT ») au lieu d'un message clair pour le client ;
+  4. il ne protège que l'insertion, pas le reste du traitement : avec `BEGIN IMMEDIATE`, la vérification, le calcul et l'enregistrement se font sur le même état de la base, sans qu'un autre client s'intercale.
+- Conclusion : `BEGIN IMMEDIATE` assure le bon déroulement de la réservation dans l'application (messages clairs, fermetures, cohérence) ; le déclencheur est une défense en profondeur si une écriture contourne l'application.
+
+Démonstration : `php bonus-declencheur.php` (second INSERT refusé avec CHEVAUCHEMENT, une seule réservation enregistrée).
 
 ## Bogue le plus instructif
 
