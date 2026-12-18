@@ -34,11 +34,23 @@ class DevisController
 
         // B niveau 1 : disponibilité (R2)
         $reservations = new ReservationModel($db);
+        $lignes = [];
+
         if (!$reservations->estDisponible($d['id_bungalow'], $d['arrivee'], $d['depart'])) {
             $erreurs[] = 'Bungalow occupé ou fermé sur cette période.';
+
+            $nuits = Dates::ecartJours($d['arrivee'], $d['depart']);
+            $prochaineArrivee = $reservations->prochaineArriveeLibre(
+                $d['id_bungalow'],
+                $nuits,
+                $d['arrivee']
+            );
+
+            $lignes[] = ['Prochaine arrivée libre', $prochaineArrivee ?? 'Aucune'];
         }
+
         if ($erreurs !== []) {
-            return ['erreurs' => $erreurs, 'devis' => null];
+            return ['erreurs' => $erreurs, 'devis' => null, 'lignes' => $lignes];
         }
 
         // B niveau 2 : devis (R8 à R12)
@@ -53,7 +65,13 @@ class DevisController
         $analyse = self::analyser($d, \jourDuFormulaire());
 
         if ($analyse['erreurs'] !== []) {
-            \page(['saisie' => $d, 'resultat' => ['erreurs' => $analyse['erreurs']]]);
+            \page([
+                'saisie' => $d,
+                'resultat' => [
+                    'erreurs' => $analyse['erreurs'],
+                    'lignes' => $analyse['lignes'] ?? [],
+                ],
+            ]);
             return;
         }
 
