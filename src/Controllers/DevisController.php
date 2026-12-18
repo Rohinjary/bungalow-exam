@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Bungalows\Controllers;
@@ -46,24 +47,23 @@ class DevisController
         return ['erreurs' => [], 'devis' => $devis];
     }
 
-    public static function devis(): void{
+    public static function devis(): void
+    {
         $d = \demande();
-        $jour = \jourDuFormulaire();
-        $analyse = self::analyser($d, $jour);
+        $analyse = self::analyser($d, \jourDuFormulaire());
 
         if ($analyse['erreurs'] !== []) {
-            \page([
-                'saisie' => $d,
-                'resultat' => ['erreurs' => $analyse['erreurs']],
-            ]);
+            \page(['saisie' => $d, 'resultat' => ['erreurs' => $analyse['erreurs']]]);
             return;
         }
 
+        $devis = $analyse['devis'];
         \page([
             'saisie' => $d,
-            'message' => [
-                'type' => 'ok',
-                'texte' => 'Demande acceptable',
+            'resultat' => [
+                'lignes' => DevisModel::lignes($devis),
+                'detail' => $devis['detail'],
+                'reservable' => true,
             ],
         ]);
     }
