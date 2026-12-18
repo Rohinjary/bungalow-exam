@@ -1,4 +1,4 @@
-# Journal d'usage de l'IA individuel (exemple rempli)
+# Journal d'usage de l'IA individuel
 
 **Nom et prénom :** ANDRIANARIVONINOMBANA Ny Hanja Navalona
 **Numéro étudiant :** ETU4300
@@ -8,16 +8,21 @@
 
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
-| 1 | 18/12 12h15 | 1 | Disponibilité : requête de chevauchement réservations et fermetures, option ignorer (R2) | `f19d33a` | 7 essais R2 conformes (4 refus, 3 acceptés) | Inégalités strictes, sinon 16 → 18 refusé à tort |
-| 2 | 18/12 12h20 | 1 | Réponses aux questions 1 et 2, cas limites R2 dans NOTES.md | `bf51679` | Tableau des 4 chevauchements vérifié à la main | |
+| 1 | 11h20 | Claude (Anthropic), Opus 5.5 | Partage des tâches du binôme et squelettes des classes MVC dans `src/` | Modifiée | Organisation Git corrigée : branches `features/` fusionnées dans `dev`, puis `dev` dans `main` en fin de niveau | Page, devis provisoire, routes `/reserver` et `/annuler` testées | `69bcdb9` |
+| 2 | 12h00 | Claude (Anthropic), Opus 5.5 | Requête SQL de disponibilité avec fermetures et réservation à ignorer (R2) | Gardée | Relue ligne par ligne ; condition vérifiée sur le tableau des 4 cas fait à la main | 7 essais R2 conformes | `f19d33a` |
+| 3 | 12h15 | Claude (Anthropic), Opus 5.5 | Formulation des réponses aux questions 1 et 2 | Modifiée | Réécrit avec mes mots, exemple du ménage entre deux clients gardé | Relecture avec le tableau des 4 chevauchements | `bf51679` |
+| 4 | 12h35 | Claude (Anthropic), Opus 5.5 | Aide à la relecture du code de validation de Rohinjary | Gardée | Remarque sur le message de capacité reformulée pour Rohinjary | 8 essais de validation rejoués | `e204ae9` |
+| 5 | 13h05 | Claude (Anthropic), Opus 5.5 | Squelette à trous pour compter les séjours terminés (R9) | Modifiée | J'ai complété les TODO ; ma première version était fausse (`TRIM(LOWER(email = :email))` et `depart = :jour`), corrigée après explication | Faly : 5, RAKOTO : 2, inconnu : 0 | `e0a6fb4` |
+| 6 | 13h20 | Claude (Anthropic), Opus 5.5 | Squelette à trous du devis : remises, taxe, acompte (R8 à R12) | Modifiée | J'ai complété les TODO 3 à 9 ; faute `$nuit` au lieu de `$nuits` corrigée ; TODO 10 et 11 donnés par l'IA et expliqués | Exemples A à H (prix provisoires) | `192fbb6` |
+| 7 | 13h55 | Claude (Anthropic), Opus 5.5 | Squelette à trous pour réafficher le devis dans la page | Modifiée | J'ai complété les TODO 12 et 13 | Page : exemple D, bouton « Réserver » | `1bcfc38` |
 
-## Bilan personnel
+## Bilan personnel (trois à cinq lignes)
 
-1. L'IA a proposé `<=` pour le chevauchement. Je l'ai repéré avec le tableau fait à la main avant de coder : le cas « 10 → 14 et 14 → 16 » devait donner « pas de chevauchement ».
-2. J'ai compris pourquoi la comparaison de textes `AAAA-MM-JJ` fonctionne pour les dates.
-3. R14 : seule la nuit d'arrivée décide de la saison de l'annulation, pas le reste du séjour.
+1. Un cas où l'IA s'est trompée, et comment je l'ai repéré : au départ, l'IA m'a fait fusionner mes branches directement dans `main`. Je l'ai corrigée, car notre organisation passe par `dev` et ne fusionne dans `main` qu'en fin de niveau, avec l'étiquette.
+2. Une chose comprise grâce à elle : la condition de chevauchement `arrivee_existante < depart_demande ET depart_existant > arrivee_demande`, et pourquoi les inégalités strictes permettent d'arriver le jour d'un départ.
+3. Une règle que je sais maintenant expliquer sans elle : R10, les remises ne se cumulent pas ; on garde la plus forte, et à égalité la longue durée gagne (d'où le `>=`).
 
 ## Déclaration
 
-- [x] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
-- [x] Je peux expliquer l'ensemble du code livré.
+- [ ] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
+- [ ] Je peux expliquer l'ensemble du code livré.
